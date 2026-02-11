@@ -14,19 +14,16 @@
     </component>
     <!-- 
       Copy button with popover hint for the tooltip.
-      Uses popover="hint" for modern browsers (Chrome 133+) with fallback styling.
-      The button is the accessible trigger; the popover provides visual hint on hover.
+      Uses interesttarget to declaratively show popover on hover/focus.
+      Falls back to CSS hover for browsers without support.
     -->
     <button
       type="button"
+      :interesttarget="tooltipId"
       :aria-label="copied ? 'Copied to clipboard' : 'Copy to clipboard'"
       :aria-pressed="copied"
       class="inline-flex items-center justify-center w-5 h-5 rounded border border-zinc-700 bg-zinc-800/50 opacity-0 group-hover/copy:opacity-100 focus:opacity-100 transition-opacity"
       @click.stop="copy"
-      @mouseenter="showTooltip"
-      @mouseleave="hideTooltip"
-      @focus="showTooltip"
-      @blur="hideTooltip"
     >
       <Transition name="fade" mode="out-in">
         <CheckIcon v-if="copied" key="check" class="w-3 h-3 text-verified" aria-hidden="true" />
@@ -35,7 +32,6 @@
     </button>
     <!-- Tooltip popover using popover="hint" API -->
     <span
-      ref="tooltipRef"
       :id="tooltipId"
       role="tooltip"
       popover="hint"
@@ -73,17 +69,8 @@ const emit = defineEmits<{
 
 const tooltipId = useId();
 const textRef = ref<HTMLElement | null>(null);
-const tooltipRef = ref<HTMLElement | null>(null);
 const copied = ref(false);
 const announcement = ref("");
-
-function showTooltip() {
-  tooltipRef.value?.showPopover?.();
-}
-
-function hideTooltip() {
-  tooltipRef.value?.hidePopover?.();
-}
 
 // Watch copied state to announce changes
 watch(copied, (isCopied) => {
@@ -160,7 +147,7 @@ async function copy(event: MouseEvent) {
   z-index: 50;
 }
 
-/* Fallback for browsers that don't support popover="hint" - use CSS hover */
+/* Fallback for browsers without interesttarget/popover support - use CSS hover */
 @supports not (popover: hint) {
   .popover-tooltip {
     display: none;
