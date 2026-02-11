@@ -15,16 +15,14 @@
       <p class="text-zinc-500 mt-0.5"><span class="text-zinc-600">@</span>{{ profile.handle }}</p>
 
       <div class="flex items-center gap-2 mt-1">
-        <a
+        <CopyableText
+          :value="profile.did"
           :href="`https://pdsls.dev/at://${profile.did}/dev.keytrace.claim`"
-          target="_blank"
-          rel="noopener noreferrer"
+          title="Click to copy DID, or navigate to pdsls.dev"
           class="text-xs font-mono text-zinc-500 hover:text-zinc-300 truncate max-w-[280px] transition-colors"
-          title="View claims on pdsls.dev"
         >
           {{ profile.did }}
-        </a>
-        <CopyButton :value="profile.did" />
+        </CopyableText>
       </div>
 
       <!-- Summary badges -->

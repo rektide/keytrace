@@ -80,33 +80,31 @@
       <details v-if="profile.did" class="mt-8">
         <summary class="text-xs text-zinc-600 hover:text-zinc-400 cursor-pointer transition-colors">Technical details</summary>
         <div class="mt-3 p-4 rounded-lg bg-kt-inset border border-zinc-800 font-mono text-xs text-zinc-500 space-y-1">
-          <div>DID: {{ profile.did }}</div>
-          <div>Handle: {{ profile.handle }}</div>
+          <div>DID: <CopyableText :value="profile.did" class="text-zinc-400">{{ profile.did }}</CopyableText></div>
+          <div>Handle: <CopyableText :value="profile.handle" class="text-zinc-400">{{ profile.handle }}</CopyableText></div>
           <div v-if="profile.summary">Claims: {{ profile.summary.total }} total, {{ profile.summary.verified }} linked</div>
           <div v-for="claim in profile.claims" :key="claim.uri" class="mt-4 pl-2 border-l border-zinc-700 space-y-0.5">
-            <div>type: {{ claim.type }}</div>
-            <div>claim: {{ claim.identity?.subject }}</div>
+            <div>type: <CopyableText :value="claim.type" class="text-zinc-400">{{ claim.type }}</CopyableText></div>
+            <div>claim: <CopyableText :value="claim.identity?.subject" class="text-zinc-400">{{ claim.identity?.subject }}</CopyableText></div>
             <div class="break-all">
               proof:
-              <a
+              <CopyableText
+                :value="claim.uri"
                 :href="`https://pdsls.dev/${claim.uri.replace('at://', 'at/')}`"
-                target="_blank"
-                rel="noopener noreferrer"
                 class="text-violet-400 hover:text-violet-300 transition-colors"
               >
                 {{ claim.uri }}
-              </a>
+              </CopyableText>
             </div>
             <div class="break-all">
               record:
-              <a
+              <CopyableText
+                :value="claim.rkey"
                 :href="`https://pdsls.dev/at://${profile.did}/dev.keytrace.claim/${claim.rkey}`"
-                target="_blank"
-                rel="noopener noreferrer"
                 class="text-violet-400 hover:text-violet-300 transition-colors"
               >
                 {{ claim.rkey }}
-              </a>
+              </CopyableText>
             </div>
           </div>
         </div>

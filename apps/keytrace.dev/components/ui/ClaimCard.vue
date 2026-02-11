@@ -32,15 +32,14 @@
 
     <!-- Body -->
     <div class="px-4 py-3 space-y-1.5">
-      <a
+      <CopyableText
         v-if="claim.identity?.profileUrl || claim.subject"
+        :value="claim.identity?.profileUrl || claim.subject"
         :href="claim.identity?.profileUrl || claim.subject"
-        target="_blank"
-        rel="noopener noreferrer"
         class="text-sm text-violet-400 hover:text-violet-300 font-mono transition-colors block truncate"
       >
         {{ claim.identity?.profileUrl || claim.subject }}
-      </a>
+      </CopyableText>
 
       <div class="flex items-center flex-wrap gap-x-3 gap-y-1 text-xs text-zinc-500">
         <NuxtLink v-if="claim.serviceType" :to="`/recipes/${claim.serviceType}`" class="hover:text-zinc-300 transition-colors">

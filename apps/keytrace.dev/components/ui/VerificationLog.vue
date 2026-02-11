@@ -54,7 +54,9 @@
           <!-- URL/Target if present -->
           <div v-if="step.expandable.url" class="px-3 py-2 border-b border-zinc-800 text-xs">
             <span class="text-zinc-500">{{ getFetchLabel(step.expandable.fetcher) }}: </span>
-            <span class="text-zinc-400 font-mono break-all">{{ step.expandable.url }}</span>
+            <CopyableText :value="step.expandable.url" class="text-zinc-400 font-mono break-all">
+              {{ step.expandable.url }}
+            </CopyableText>
           </div>
           <!-- Content preview -->
           <div v-if="step.expandable.content" class="p-3">
@@ -67,7 +69,9 @@
               <div class="flex items-center gap-2">
                 <CheckCircleIcon v-if="target.matched" class="w-3 h-3 text-verified flex-shrink-0" />
                 <XCircleIcon v-else class="w-3 h-3 text-zinc-600 flex-shrink-0" />
-                <span class="text-zinc-400">{{ target.path.join('.') }}</span>
+                <CopyableText :value="target.path.join('.')" class="text-zinc-400">
+                  {{ target.path.join('.') }}
+                </CopyableText>
                 <span class="text-zinc-600">({{ target.relation }})</span>
               </div>
               <div v-if="target.valuesFound.length > 0" class="ml-5 mt-1 text-zinc-500 break-all">

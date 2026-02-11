@@ -66,7 +66,7 @@
               <template v-else-if="step.step === 'fetch_key'">
                 <div class="bg-zinc-900 border border-zinc-800 rounded p-2 overflow-x-auto">
                   <pre class="text-xs font-mono"><span class="text-zinc-500">// Fetched from AT URI:</span>
-<a :href="`https://pdsls.dev/${claim.claim.sig.src}`" target="_blank" rel="noopener" class="text-violet-400 hover:text-violet-300 underline">{{ claim.claim.sig.src }}</a>
+<CopyableText :value="claim.claim.sig.src" :href="`https://pdsls.dev/${claim.claim.sig.src}`" class="text-violet-400 hover:text-violet-300">{{ claim.claim.sig.src }}</CopyableText>
 
 <span class="text-zinc-500">// Returns KeyRecord with publicJwk</span></pre>
                 </div>

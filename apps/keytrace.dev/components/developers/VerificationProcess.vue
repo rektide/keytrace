@@ -13,13 +13,13 @@
       </p>
       <div class="bg-zinc-900 border border-zinc-800 rounded p-3">
         <div class="flex items-center gap-2 text-sm">
-          <span class="text-zinc-500">{{ result.handle || 'handle' }}</span>
+          <CopyableText :value="result.handle || 'handle'" class="text-zinc-500">{{ result.handle || 'handle' }}</CopyableText>
           <ArrowRightIcon class="w-4 h-4 text-zinc-600" />
-          <span class="font-mono text-violet-400">{{ result.did }}</span>
+          <CopyableText :value="result.did" class="font-mono text-violet-400">{{ result.did }}</CopyableText>
         </div>
       </div>
       <div class="mt-3 bg-zinc-900/50 border border-zinc-800/50 rounded p-2">
-        <code class="text-xs text-zinc-500">result.did <span class="text-zinc-600">//</span> <span class="text-green-400">"{{ result.did }}"</span></code>
+        <code class="text-xs text-zinc-500">result.did <span class="text-zinc-600">//</span> <CopyableText :value="result.did" class="text-green-400">"{{ result.did }}"</CopyableText></code>
       </div>
     </div>
 
@@ -37,7 +37,7 @@
       <div class="bg-zinc-900 border border-zinc-800 rounded p-3">
         <div class="flex items-center gap-2 text-sm">
           <span class="text-zinc-500">PDS:</span>
-          <span class="font-mono text-violet-400">{{ pdsUrl }}</span>
+          <CopyableText :value="pdsUrl" class="font-mono text-violet-400">{{ pdsUrl }}</CopyableText>
         </div>
       </div>
     </div>
